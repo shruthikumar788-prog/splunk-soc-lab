@@ -1,0 +1,37 @@
+SOC L1 Incident Investigation Report
+Incident ID
+SOC-001
+
+Investigation Type
+Authentication Log Monitoring
+
+Tool Used
+Splunk SIEM
+
+Incident Summary
+During the investigation of simulated authentication logs, three failed login attempts were identified for the admin account from the same source IP address.
+
+A successful login was also recorded from that IP address later.
+
+Investigation Details
+Username: admin
+Source IP: 192.168.1.10
+Failed login attempts: 3
+Successful login: 1
+Log source: Simulated authentication logs
+Splunk Query
+index=soc_lab action=failed_login
+| stats count by user src_ip
+Findings
+The repeated failed login attempts followed by a successful login may indicate suspicious authentication activity.
+
+Recommended Actions
+Verify whether the successful login was legitimate.
+Check with the account owner.
+Review additional authentication logs.
+Escalate if suspicious activity is confirmed.
+Conclusion
+The activity requires further investigation. The available simulated logs alone do not confirm a brute-force attack.
+project type: personal soc l1 practice lab
+
+Project Type: Personal SOC L1 Practice Lab
